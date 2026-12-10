@@ -22,6 +22,7 @@ TITLE_OVERLAP = 0.5       # Jaccard on content words
 SEED_FLOOR = 0.80         # must also stay close to the story's first article (stops drift)
 WINDOW = timedelta(hours=48)
 HALF_LIFE_HOURS = 12.0
+X_BONUS = 0.5             # a post on X counts a little extra: it is often the primary source
 
 _STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "at", "by",
          "from", "is", "are", "its", "it", "as", "after", "new", "says", "said", "how", "why"}
@@ -93,6 +94,6 @@ def assign(stories: list[StoryState], incoming: list[Incoming]) -> dict[int, Sto
 
 def score(distinct_outlets: int, has_x: bool, last_published: datetime, now: datetime) -> float:
     """Rank = coverage weight x recency decay (FR-D5)."""
-    coverage = math.log2(1 + distinct_outlets) + (0.5 if has_x else 0.0)
+    coverage = math.log2(1 + distinct_outlets) + (X_BONUS if has_x else 0.0)
     age_h = max((now - last_published).total_seconds() / 3600, 0.0)
     return coverage * 0.5 ** (age_h / HALF_LIFE_HOURS)
