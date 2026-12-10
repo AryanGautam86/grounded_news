@@ -3,16 +3,16 @@
 // Topic filter chips and search (FR-R3), both tracked. Also refreshes the feed
 // every 60 s so new stories appear without a reload (FR-R6).
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useTransition } from "react";
 
 import { track } from "@/lib/track";
+import SearchBox from "./SearchBox";
 
 export default function FeedControls({ topics }: { topics: string[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const active = params.get("topic") ?? "";
-  const [q, setQ] = useState(params.get("q") ?? "");
   const [pending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -49,24 +49,7 @@ export default function FeedControls({ topics }: { topics: string[] }) {
           </button>
         ))}
       </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          track({ type: "search", meta: { q: q.trim().slice(0, 100) } });
-          go({ q: q.trim() });
-        }}
-        className="flex"
-        role="search"
-      >
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search stories"
-          aria-label="Search stories"
-          className="w-full rounded-l-md border border-line bg-card px-3 py-1.5 text-sm outline-none focus:border-ink/50 sm:w-56"
-        />
-        <button className="rounded-r-md border border-l-0 border-line bg-card px-3 text-sm text-muted hover:text-ink">Go</button>
-      </form>
+      <SearchBox initial={params.get("q") ?? ""} onSearch={(term) => go({ q: term })} />
     </div>
   );
 }
