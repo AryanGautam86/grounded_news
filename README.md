@@ -71,7 +71,7 @@ cp .env.example .env                                    # DATABASE_URL, GROQ_API
 python -m ingest.run --dry-run                          # fetch + dedupe only, no writes
 python -m ingest.run                                    # one full run
 uvicorn app.main:app --reload                           # API on :8000
-pytest                                                  # 45 tests; API tests need DATABASE_URL
+pytest                                                  # 43 tests; API tests need DATABASE_URL
 
 cd ../frontend
 npm install
