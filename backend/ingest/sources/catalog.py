@@ -33,8 +33,9 @@ X_ACCOUNTS: list[tuple[str, str]] = [
     ("Reuters", "Reuters"),
 ]
 
-# X allows ~30 embed requests per window per IP; take a rotating batch each run.
-X_PER_RUN = 8
+# Rotating batch of X accounts per run (polite to FxTwitter, and X's embed feed
+# fallback allows only ~30 requests per 15 min per IP). 11 of 22 = all every 20 min.
+X_PER_RUN = 11
 
 RSS_FEEDS: list[tuple[str, str]] = [
     ("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "The Verge"),

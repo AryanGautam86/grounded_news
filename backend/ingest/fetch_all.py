@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 import httpx
 
-from ingest.sources import catalog, gnews, hn, rss, x_syndication
+from ingest.sources import catalog, gnews, hn, rss, x_fx, x_syndication
 from ingest.sources.base import RawItem
 
 
@@ -33,24 +33,45 @@ def x_accounts_for_this_run(now: float | None = None) -> list[tuple[str, str]]:
     return [accounts[(start + i) % len(accounts)] for i in range(per_run)]
 
 
+def _err(exc: Exception) -> str:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code}"
+    return f"{type(exc).__name__}: {exc}"[:200]
+
+
 def fetch_x(client: httpx.Client, accounts: list[tuple[str, str]],
-            pause: float = 1.0) -> list[SourceResult]:
-    """Fetch X accounts one at a time; stop asking X after the first 429."""
+            pause: float = 0.5) -> list[SourceResult]:
+    """Fetch X accounts one at a time: FxTwitter first, X's embed feed as fallback.
+
+    After the embed feed returns 429 once, it is not asked again this run.
+    """
     results: list[SourceResult] = []
-    throttled = False
+    embed_throttled = False
     for i, (handle, name) in enumerate(accounts):
-        if throttled:
-            results.append(SourceResult("x", handle, name, [], "skipped: X rate limit hit earlier in this run"))
-            continue
         if i:
             time.sleep(pause)
+        fx_error = ""
+        for attempt in range(2):  # FxTwitter sometimes answers 404/500 for a moment, then recovers
+            try:
+                results.append(SourceResult("x", handle, name, x_fx.fetch(client, handle, name)))
+                break
+            except Exception as exc:  # noqa: BLE001
+                fx_error = _err(exc)
+                if attempt == 0 and pause:
+                    time.sleep(1.5)
+        else:
+            fx_error = fx_error or "failed"
+        if results and results[-1].key == handle and results[-1].error is None:
+            continue
+        if embed_throttled:
+            results.append(SourceResult("x", handle, name, [],
+                                        f"fxtwitter {fx_error}; embed feed skipped (429 earlier this run)"))
+            continue
         try:
             results.append(SourceResult("x", handle, name, x_syndication.fetch(client, handle, name)))
-        except httpx.HTTPStatusError as exc:
-            throttled = exc.response.status_code == 429
-            results.append(SourceResult("x", handle, name, [], f"HTTP {exc.response.status_code}"))
         except Exception as exc:  # noqa: BLE001
-            results.append(SourceResult("x", handle, name, [], f"{type(exc).__name__}: {exc}"[:300]))
+            embed_throttled = isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429
+            results.append(SourceResult("x", handle, name, [], f"fxtwitter {fx_error}; embed feed {_err(exc)}"))
     return results
 
 
