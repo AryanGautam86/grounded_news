@@ -33,6 +33,9 @@ X_ACCOUNTS: list[tuple[str, str]] = [
     ("Reuters", "Reuters"),
 ]
 
+# X allows ~30 embed requests per window per IP; take a rotating batch each run.
+X_PER_RUN = 8
+
 RSS_FEEDS: list[tuple[str, str]] = [
     ("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "The Verge"),
     ("https://feeds.arstechnica.com/arstechnica/technology-lab", "Ars Technica"),
