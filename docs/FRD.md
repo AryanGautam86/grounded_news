@@ -1,6 +1,6 @@
 # Functional Requirements Document: Grounded News
 
-**Project:** 24-hour take-home challenge (Biostate AI × IIT Madras)
+**Project:** 24-hour take-home challenge (Bayosthiti AI × IIT Madras)
 **Author:** Aryan Gautam
 **Deadline:** Dec 11, 2026, 12:30 PM IST (24 h after the assessment email)
 **Status:** v1.0, approved to build
@@ -29,7 +29,7 @@ Build a live news website that pulls AI and tech news from X and other sources e
 |---|---|
 | **Reader** | See what's happening in AI right now in a couple of minutes, trust the summary, open the original source |
 | **Operator (admin)** | See whether the site is used and working: users, clicks, time on site, ingestion health, summary quality |
-| **Reviewer (Biostate)** | Open the site with no setup, check that the news is fresh, check the dashboard, read the code |
+| **Reviewer (Bayosthiti AI)** | Open the site with no setup, check that the news is fresh, check the dashboard, read the code |
 
 ## 4. Core requirements, mapped to the brief
 

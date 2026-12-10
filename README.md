@@ -4,7 +4,7 @@ AI and tech news from X and the web, refreshed every 10 minutes. Duplicate cover
 is merged into one story, and every summary sentence cites its sources and is
 checked against them before it is shown.
 
-Built for the Biostate AI × IIT Madras 24-hour take-home. Full spec: [docs/FRD.md](docs/FRD.md).
+Built for the Bayosthiti AI × IIT Madras 24-hour take-home. Full spec: [docs/FRD.md](docs/FRD.md).
 
 ## Layout
 
