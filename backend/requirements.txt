@@ -1,0 +1,6 @@
+# API (deployed to Vercel). Keep this small: it is what the serverless function installs.
+fastapi==0.115.6
+pydantic==2.10.4
+pydantic-settings==2.7.1
+psycopg[binary]==3.2.3
+itsdangerous==2.2.0
