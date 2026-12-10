@@ -74,7 +74,10 @@ async def collect_events(request: Request) -> dict:
     if not _allow(str(batch.visitor_id)):
         raise HTTPException(429, "slow down")
 
-    country = request.headers.get("x-vercel-ip-country")
+    # The site's /api/events handler forwards the visitor's country; a direct call
+    # falls back to Vercel's own geo header.
+    country = (request.headers.get("x-client-country") or request.headers.get("x-vercel-ip-country") or None)
+    country = country[:8] if country else None
     vid, sid = str(batch.visitor_id), str(batch.session_id)
     # Heartbeats carry the active (visible-tab) milliseconds since the last one.
     active_ms = sum(min(int(e.meta.get("ms", 0) or 0), 60_000) for e in batch.events if e.type == "heartbeat")
