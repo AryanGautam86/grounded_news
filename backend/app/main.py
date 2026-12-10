@@ -14,7 +14,7 @@ app = FastAPI(title="Grounded News API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origin_list,
-    allow_credentials=True,
+    allow_credentials=False,   # admin auth is a bearer token, not cookies
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

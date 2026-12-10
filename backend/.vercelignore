@@ -1,0 +1,11 @@
+# The API deploy needs only app/, api/ and requirements.txt.
+.venv
+.env
+.pytest_cache
+__pycache__
+ingest
+scripts
+tests
+db
+dotenv_loader.py
+requirements-ingest.txt
