@@ -28,7 +28,7 @@ def x_accounts_for_this_run(now: float | None = None) -> list[tuple[str, str]]:
     """
     accounts = catalog.X_ACCOUNTS
     per_run = min(catalog.X_PER_RUN, len(accounts))
-    slot = int((now or time.time()) // 600)
+    slot = int((time.time() if now is None else now) // 600)   # not "now or ...": 0 is a valid time
     start = (slot * per_run) % len(accounts)
     return [accounts[(start + i) % len(accounts)] for i in range(per_run)]
 
