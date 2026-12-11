@@ -64,7 +64,7 @@ async function getJSON<T>(path: string): Promise<T> {
 export async function getStories(topic?: string, q?: string) {
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 600 });
-  const params = new URLSearchParams({ limit: "60" });
+  const params = new URLSearchParams({ limit: "100" });   // API maximum; leaves room for the X section
   if (topic) params.set("topic", topic);
   if (q) params.set("q", q);
   return getJSON<{ stories: StorySummary[]; topics: string[] }>(`/api/stories?${params}`);

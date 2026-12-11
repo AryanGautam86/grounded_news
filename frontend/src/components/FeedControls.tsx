@@ -33,7 +33,7 @@ export default function FeedControls({ topics }: { topics: string[] }) {
 
   return (
     <div className={`mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${pending ? "opacity-60" : ""}`}>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {["", ...topics.filter((t) => t !== "Other")].map((t) => (
           <button
             key={t || "all"}
@@ -41,7 +41,7 @@ export default function FeedControls({ topics }: { topics: string[] }) {
               track({ type: "filter", meta: { topic: t || "All" } });
               go({ topic: t });
             }}
-            className={`rounded-full border px-3 py-1 text-sm transition ${
+            className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-sm transition ${
               active === t ? "border-ink bg-ink text-paper" : "border-line bg-card text-ink/80 hover:border-ink/40"
             }`}
           >

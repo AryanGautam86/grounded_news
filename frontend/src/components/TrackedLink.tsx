@@ -28,13 +28,25 @@ export function SourceLink({ storyId, href, outlet, children, className, citatio
   );
 }
 
-export function CitationLink({ storyId, n }: { storyId: string; n: number }) {
+export function CitationLink({ storyId, n, preview }: {
+  storyId: string; n: number; preview?: { outlet: string; title: string };
+}) {
   return (
-    <a href={`#source-${n}`}
-       className="ml-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-sm bg-[var(--cite-bg)] px-1 align-[0.1em] font-mono text-[0.68rem] font-semibold text-[var(--cite)] no-underline hover:bg-[var(--cite)] hover:text-white"
-       onClick={() => track({ type: "citation_click", story_id: storyId, meta: { citation: n } })}>
-      {n}
-    </a>
+    <span className="group relative ml-0.5 inline-block align-[0.1em]">
+      <a href={`#source-${n}`}
+         aria-label={preview ? `Source ${n}: ${preview.outlet}, ${preview.title}` : `Source ${n}`}
+         className="inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-sm bg-[var(--cite-bg)] px-1 font-mono text-[0.68rem] font-semibold text-[var(--cite)] no-underline hover:bg-[var(--cite)] hover:text-[var(--card)]"
+         onClick={() => track({ type: "citation_click", story_id: storyId, meta: { citation: n } })}>
+        {n}
+      </a>
+      {preview && (
+        <span role="tooltip"
+              className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden w-64 -translate-x-1/2 rounded-lg border border-line bg-card p-3 text-left font-sans text-xs leading-snug shadow-[var(--shadow)] group-focus-within:block group-hover:block">
+          <span className="block font-semibold text-ink">[{n}] {preview.outlet}</span>
+          <span className="mt-1 line-clamp-3 block text-muted">{preview.title}</span>
+        </span>
+      )}
+    </span>
   );
 }
 

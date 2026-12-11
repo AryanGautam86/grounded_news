@@ -7,6 +7,8 @@
   --muted: #6b675e;
   --line: #e7e2d6;
   --accent: #b4441f;        /* brand: burnt orange */
+  --accent-soft: #f6e4da;
+  --band: #f3ece0;          /* intro band background */
   --ok: #1f6f50;            /* verified */
   --ok-bg: #e5f1ea;
   --warn: #8a5a00;          /* repaired */
@@ -16,6 +18,35 @@
   --cite: #2a5bd7;
   --cite-bg: #e6ecfb;
   --x: #111111;
+  --track: #efece4;         /* chart track */
+  --axis: #c2c2c2;          /* chart baseline */
+  --shadow: 0 1px 2px rgb(27 26 23 / 0.04), 0 8px 24px -12px rgb(27 26 23 / 0.18);
+}
+
+/* Dark mode follows the reader's system setting. Same hues, own steps. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151412;
+    --card: #1d1c19;
+    --ink: #ece8df;
+    --muted: #a19b8f;
+    --line: #2e2c27;
+    --accent: #e0774f;
+    --accent-soft: #3a2419;
+    --band: #201d18;
+    --ok: #5cc28d;
+    --ok-bg: #16301f;
+    --warn: #e2b04a;
+    --warn-bg: #33270e;
+    --idle: #a19b8f;
+    --idle-bg: #2a2824;
+    --cite: #8fb0ff;
+    --cite-bg: #1e2a47;
+    --x: #f2f2f2;
+    --track: #2a2824;
+    --axis: #474747;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  }
 }
 
 @theme inline {
@@ -30,6 +61,10 @@
   --font-serif: var(--font-serif);
 }
 
+html {
+  color-scheme: light dark;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);
@@ -37,12 +72,28 @@ body {
 }
 
 ::selection {
-  background: #f3d9cc;
+  background: var(--accent-soft);
 }
 
 .headline {
   font-family: var(--font-serif), Georgia, serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+}
+
+.card-lift {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes pulse-dot {
@@ -51,4 +102,9 @@ body {
 }
 .live-dot {
   animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  .card-lift, .card-lift:hover { transition: none; transform: none; }
 }

@@ -26,26 +26,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
 
         <header className="border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75 sticky top-0 z-20">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
             <Link href="/" className="group flex items-baseline gap-2">
               <span className="headline text-2xl font-bold tracking-tight">
                 Grounded<span className="text-accent">.</span>
               </span>
               <span className="hidden text-sm text-muted sm:inline">AI news, checked against its sources</span>
             </Link>
-            <nav className="flex items-center gap-5 text-sm">
+            <nav className="flex shrink-0 items-center gap-4 text-sm sm:gap-5">
               <Suspense fallback={<span className="text-muted">Live</span>}>
                 <LiveStatus />
               </Suspense>
-              <Link href="/about" className="text-muted hover:text-ink">How it works</Link>
+              <Link href="/about" className="text-muted hover:text-ink"><span className="hidden sm:inline">How it works</span><span className="sm:hidden">About</span></Link>
             </nav>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-7">{children}</main>
 
         <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted">
+          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-muted">
             <span>Sources: X, The Verge, Ars Technica, WIRED, MIT Technology Review, Google News, Hacker News.</span>
             <span>
               No accounts, no cookies, anonymous analytics only ·{" "}

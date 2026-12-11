@@ -64,7 +64,7 @@ export function TimeBars({ data, label, bucket }: {
       <div className="mb-1 flex h-5 items-baseline justify-between text-xs text-muted">
         <span>{h ? <><span className="font-semibold text-ink">{fmtInt(h.value)}</span> {label} · {fmt(h.t)}</> : `max ${fmtInt(max)}`}</span>
       </div>
-      <div className="relative flex h-36 items-end gap-[2px] border-b border-[#c2c2c2]" role="img"
+      <div className="relative flex h-36 items-end gap-[2px] border-b border-[var(--axis)]" role="img"
            aria-label={`${label} per ${bucket}`} onMouseLeave={() => setHover(null)}>
         {data.map((d, i) => (
           <div key={d.t} className="flex h-full flex-1 items-end" onMouseEnter={() => setHover(i)}
@@ -96,7 +96,7 @@ export function BarList({ rows, valueLabel = "", max: maxProp }: {
             <span className="min-w-0 truncate">{r.name}</span>
             <span className="shrink-0 tabular-nums text-ink">{fmtInt(r.value)}{r.sub && <span className="ml-1.5 text-xs text-muted">{r.sub}</span>}</span>
           </div>
-          <div className="mt-1 h-1.5 w-full rounded-full bg-[#efece4]">
+          <div className="mt-1 h-1.5 w-full rounded-full bg-[var(--track)]">
             <div className="h-1.5 rounded-full transition-opacity group-hover:opacity-80"
                  style={{ width: `${Math.max((r.value / max) * 100, r.value ? 1.5 : 0)}%`, background: SERIES }} />
           </div>
